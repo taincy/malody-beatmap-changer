@@ -23,10 +23,13 @@
 #artGrid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;padding:5px 3px}
 #artStatus{overflow-wrap:anywhere;color:var(--green)}.song{min-width:0}.artButtons{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.artButtons button{padding:6px 12px;font-size:13px}
 .foot,.outputActions{flex-wrap:wrap}.foot .exportInfo{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}.outputActions label{margin:0}.outputActions{gap:8px}#formatHelp{color:#c9c2eb}#extension{max-width:100%}
+#importer{position:relative;display:inline-flex;align-items:center;background:var(--green);font-weight:700;color:#10291f;margin:0;border-radius:10px;min-height:44px;padding:10px 15px;overflow:hidden;font-size:15px}#importer:focus-within{outline:2px solid white;outline-offset:3px}#files{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0}
+.iosPicker{margin:-8px 0 16px;color:#cac4ea;font-size:14px}.iosPicker summary{cursor:pointer}.iosPicker input{display:block;max-width:100%;margin-top:10px}#importNotice:not(:empty){margin:10px 0;overflow-wrap:anywhere}#trackPanel{margin:18px 0}#trackLabel{font-size:16px}#trackRail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));margin-top:10px;gap:9px;max-height:255px;overflow:auto}#trackRail button{text-align:left;white-space:normal;overflow-wrap:anywhere}#trackRail button[aria-pressed=true]{background:#203731;border-color:#7edbbc}#trackRail small{margin-bottom:0;line-height:1.5}#trackRail b{font:600 15px system-ui}#chart{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.clipControls{margin-top:9px}.clipOptions{border:1px solid #465163;background:#111620;padding:12px 14px;border-radius:11px;margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}.clipOptions strong{font-size:15px;letter-spacing:0}.clipOptions small{margin:0}.clipOptions label{cursor:pointer}.clipOptions:has(input:checked){border-color:#70b49d;background:#1b302c}#clipSummary{font-size:13px}#rangeInfo{font-size:14px}#clipLength{min-width:110px}
 </style>
-<header><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#aff5d6" stroke-width="5" stroke-linecap="round"><path d="M4 15v7M12 7v21M20 4v19M28 12v6"/></svg><strong>malody谱面变速器</strong><span class="badge">预览版 0.9</span><span class="push muted">● 仅在本机处理</span><select id="language" aria-label="Language / 语言"><option value="zh">中文</option><option value="en">English</option></select></header>
-<main><div class="row hero"><div><h1>谱面变速</h1><p>导入 osu!mania 或 Malody 谱面，调整速度并导出 MCZ、OSZ 或 OSU。</p></div><button class="push" id="demo">载入示例</button><button class="primary" id="importer">＋ 导入文件</button><input hidden multiple type="file" id="files" accept=".osz,.osu,.mcz,.mc,.zip,.ogg,.wav,.mp3,.m4a,.flac,.aac,.jpg,.jpeg,.png,.webp,.bmp,.gif"></div>
-<section class="panel player"><div class="row"><img id="picture" class="cover" hidden style="object-fit:cover" alt="谱面配图"><svg id="placeholder" class="cover" viewBox="0 0 80 80"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#6650bf"/><stop offset="1" stop-color="#f5abba"/></linearGradient></defs><path fill="url(#g)" d="M0 0h80v80H0z"/><circle cx="48" cy="32" r="19" fill="#ffdfaf"/><path fill="#544589" d="M0 39L18 28 42 53 68 33 80 40V80H0"/><path fill="#292749" d="M0 58L23 43 49 60 80 46V80H0"/><path fill="#b5fae0" d="M39 56L52 59 34 65 62 80H33L24 65 46 59Z"/></svg><div class="song"><h3 id="title"></h3><small id="info"></small><small id="artStatus"></small></div><select class="push" id="chart" aria-label="选择难度"></select></div>
+<header><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#aff5d6" stroke-width="5" stroke-linecap="round"><path d="M4 15v7M12 7v21M20 4v19M28 12v6"/></svg><strong>malody谱面变速器</strong><span class="badge">预览版 0.12</span><span class="push muted">● 仅在本机处理</span><select id="language" aria-label="Language / 语言"><option value="zh">中文</option><option value="en">English</option></select></header>
+<main><div class="row hero"><div><h1>谱面变速</h1><p>导入 osu!mania 或 Malody 谱面，调整速度并导出 MCZ、OSZ 或 OSU。</p></div><button class="push" id="demo">载入示例</button><label id="importer"><span>＋ 导入文件</span><input multiple type="file" id="files" aria-label="导入谱面"></label></div>
+<details class="iosPicker"><summary>iPad 选不到文件？</summary><p>在「文件」中保存原始谱包，再用下面的系统按钮选择。支持多曲 OSZ，无需解压。</p><input type="file" id="singleImport" aria-label="选择一个谱包"></details><p id="importNotice" role="status"></p><section id="trackPanel" hidden><h2 id="trackLabel"></h2><div id="trackRail"></div></section><section class="panel player"><div class="row"><img id="picture" class="cover" hidden style="object-fit:cover" alt="谱面配图"><svg id="placeholder" class="cover" viewBox="0 0 80 80"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#6650bf"/><stop offset="1" stop-color="#f5abba"/></linearGradient></defs><path fill="url(#g)" d="M0 0h80v80H0z"/><circle cx="48" cy="32" r="19" fill="#ffdfaf"/><path fill="#544589" d="M0 39L18 28 42 53 68 33 80 40V80H0"/><path fill="#292749" d="M0 58L23 43 49 60 80 46V80H0"/><path fill="#b5fae0" d="M39 56L52 59 34 65 62 80H33L24 65 46 59Z"/></svg><div class="song"><h3 id="title"></h3><small id="info"></small><small id="artStatus"></small></div><select class="push" id="chart" aria-label="选择难度"></select></div>
 <div class="artButtons"><button id="artToggle"></button><button id="artUpload"></button><input id="artFile" hidden type="file" accept=".jpg,.jpeg,.png"></div>
 <div id="artPanel" hidden><p id="artHelp"></p><div id="artGrid"></div><div class="artButtons"><button id="artPrev"></button><button id="artNext"></button></div></div>
 <canvas id="wave" aria-label="点按跳转，拖动选择片段"></canvas><p id="sectionHint"></p><div id="sections"></div><div class="row"><button id="play" class="primary" aria-label="播放或暂停">▶</button><span class="num" id="clock"></span><span id="waveInfo"></span><span class="push muted">当前 BPM</span><b id="live"></b></div></section>
@@ -34,7 +37,7 @@
 <div id="interval" hidden><div id="limits">
 <div><div class="row"><label>起点<input type="text" id="from" inputmode="decimal"></label><button id="markA">取当前位置</button></div><input type="range" id="left" min="0" step="0.001" aria-label="起点"></div>
 <div><div class="row"><label>终点<input type="text" id="to" inputmode="decimal"></label><button id="markB">取当前位置</button></div><input type="range" id="right" min="0" step="0.001" aria-label="终点"></div></div>
-<div class="row"><button id="listen">▶ 从起点试听</button><span id="rangeInfo"></span></div><p id="rangeError" role="alert"></p><p>时间以原曲为准。重叠区域使用最后添加的设置。</p></div></section>
+<div class="row clipControls"><label>原片段长度<input type="text" id="clipLength" inputmode="decimal" placeholder="秒数或分:秒"></label><button id="listen">▶ 试听选区</button><span id="rangeInfo"></span></div><div class="clipOptions"><label><input type="checkbox" id="onlyClip"><strong>仅导出选区</strong></label><span id="clipSummary" aria-live="polite"></span><small>单次和批量导出均适用。</small></div><p id="rangeError" role="alert"></p><p>时间以原曲为准。重叠区域使用最后添加的设置。</p></div></section>
 <div class="grid"><section class="panel"><div class="row"><h2>调整速度</h2><span id="ratio" class="push mint num"></span></div><div class="tabs"><button class="on" id="percent">按倍率</button><button id="target">按目标 BPM</button></div><select id="anchor" aria-label="基准段" hidden></select><div class="row adjust"><button id="minus">−</button><div><input type="number" step="any" id="amount" aria-label="速度"><span id="unit">%</span></div><button id="plus">＋</button></div><input id="slider" type="range" min="25" max="300" step=".1" aria-label="变速倍率"><div class="presets" id="presets"></div><label><input id="pitch" type="checkbox" checked>保持音高 <span class="muted">关闭后音高随速度变化</span></label><div id="editBar" hidden><p id="methodNote"></p><div class="row"><button id="commitPart" class="primary">＋ 添加片段</button><button id="undoPart">↶ 撤销</button><button id="redoPart">↷ 重做</button></div><p id="draftState"></p><button id="discardPart">取消预览</button><div id="editProblem" role="alert"></div></div></section>
 <section class="panel"><div class="row"><h2>BPM 变化</h2><span class="push badge" id="count"></span></div><div class="scroll"><table><thead><tr><th>原时间</th><th>原 BPM</th><th>新时间</th><th class="mint">新 BPM</th></tr></thead><tbody id="rows"></tbody></table></div><p id="hint"></p><div id="historyPanel" hidden><div class="row"><b id="planCount"></b><small id="editScope" class="push"></small></div><div id="editLog"></div></div></section></div>
 <section class="panel row foot"><div class="exportInfo"><h2 id="out"></h2><p id="msg" role="status"></p><p id="formatHelp"></p></div><div class="row outputActions"><label>导出格式<select id="singleType"><option value="mcz">Malody (.mcz)</option><option value="osz">osu!mania (.osz)</option><option value="osu">仅谱面 (.osu)</option></select></label><button id="getWav" hidden>配套音频 .wav</button><button id="exporter" class="primary">↓　单速导出 .mcz</button></div></section>
@@ -53,9 +56,11 @@
 </section><p>支持拖入 .osz / .mcz，或同时选择 .osu / .mc 与配套音频。批量导出基于当前选中的原谱难度。Malody 若不识别 ZIP，请改用 .mcz。</p><p style="margin-bottom:36px">预览版仅处理 Key 模式。osu!mania 的独立音效、故事板和绿线滚速暂不转换。保持音高采用实验性算法，极端倍率可能有杂音。</p></main>
 <script>
 'use strict'
-const dictionary={"导出格式":"Export format","仅谱面 (.osu)":"Chart only (.osu)","配套音频 .wav":"Audio .wav","osu! 批量 (.zip)":"osu! batch (.zip)","＋ 添加片段":"+ Add section","↶ 撤销":"↶ Undo","↷ 重做":"↷ Redo","取消预览":"Discard preview","时间以原曲为准。重叠区域使用最后添加的设置。":"Use original timestamps. The latest edit wins where sections overlap.","↺ 重置当前更改":"↺ Reset changes","malody谱面变速器":"Malody Rate Editor","预览版 0.9":"Preview 0.9","● 仅在本机处理":"● Local only","谱面变速":"Chart speed","导入 osu!mania 或 Malody 谱面，调整速度并导出 MCZ、OSZ 或 OSU。":"Import osu!mania or Malody charts, adjust playback speed and export MCZ, OSZ or OSU.","载入示例":"Load demo","＋ 导入文件":"＋ Import files","谱面配图":"Chart artwork","选择难度":"Difficulty","点按跳转，拖动选择片段":"Tap to seek, drag to select","播放或暂停":"Play or pause","当前 BPM":"Live BPM","调整速度":"Speed","按倍率":"Rate","按目标 BPM":"Target BPM","基准段":"Reference section","速度":"Speed","变速倍率":"Rate","保持音高 ":"Keep pitch ","关闭后音高随速度变化":"Off follows playback speed","BPM 变化":"BPM changes","原时间":"Original","原 BPM":"BPM","新时间":"Adjusted","新 BPM":"New BPM","批量导出":"Batch export","清空选择":"Clear","勾选多个倍率，生成同一首歌下的不同难度。每个难度配独立音轨，共用背景和封面。":"Select rates to create multiple difficulties under one song. Each has its own audio and shares the artwork.","自定义，如 0.87、92.5%、1.03":"Custom rates: 0.87, 92.5%, 1.03","输入多个倍率":"Enter multiple rates","添加":"Add","＋ 当前倍率":"＋ Current rate","文件布局":"Layout","根目录":"Root folder","0/ 子目录":"0/ subfolder","文件格式":"Format","↓　批量导出 ZIP":"↓ Export ZIP","查看难度与音频列表":"Show difficulties and audio files","重新下载刚生成的谱包":"Download again","↓　单速导出 .mcz":"↓ Export .mcz","支持拖入 .osz / .mcz，或同时选择 .osu / .mc 与配套音频。批量导出基于当前选中的原谱难度。Malody 若不识别 ZIP，请改用 .mcz。":"Drop an .osz or .mcz, or select an .osu or .mc with its audio. Batch export uses the selected difficulty. If Malody does not recognize ZIP, choose MCZ.","预览版仅处理 Key 模式。osu!mania 的独立音效、故事板和绿线滚速暂不转换。保持音高采用实验性算法，极端倍率可能有杂音。":"Key mode only. osu!mania hitsounds, storyboards and scroll speed changes are not converted. Pitch preservation is experimental and may introduce artifacts.","超出标准 ZIP 容量，请减少倍率数量":"ZIP size limit reached. Select fewer rates.","无法读取压缩包":"Cannot read archive","不支持此 ZIP 格式":"Unsupported ZIP format","文件过大或压缩方式不支持":"File too large or unsupported compression","文件校验失败":"File verification failed","请选择 osu!mania 键盘谱面":"Select an osu!mania chart","缺少 BPM 或音符":"Missing BPM or notes","存在不支持的物件":"Unsupported hit object","需要带主音轨的 Malody Key 谱面":"A Malody Key chart with a main audio track is required","无效的时间轴":"Invalid timeline","变速后音频过长，请提高倍率或使用较短的音频":"Output too long. Increase the rate or select shorter audio."," 个时间点":" timing points","点击任意一行试听该段。所有 BPM 同乘 ":"Click a row to seek. BPM is multiplied by ","，切换时间、长按时长及音频偏移同步调整。":". Timing, holds and audio offset follow automatically.","倍率范围为 25% 至 300%":"Rate must be between 25% and 300%","将打包当前难度的 .mc 谱面和 WAV 主音轨":"Includes the selected .mc chart and WAV audio","✓ 将保留背景图":"✓ Background included","未找到背景图，请检查原包或同时选择图片":"Background missing. Check the archive or include the image.","谱面未指定背景图":"No background specified","✓ 将保留封面":"✓ Cover included","未找到封面":"Cover missing"," 音符":" notes","基准段 ":"Reference ","Artist:malody谱面变速器 Demo":"Artist:Malody Rate Editor Demo","Creator:malody谱面变速器":"Creator:Malody Rate Editor","示例 · Pulse 4K":"Demo · Pulse 4K","内置示例 · 可直接试听、调速和导出":"Demo ready. Play, adjust and export.","仅支持单主音轨谱面":"Only one main audio track is supported","缺少 ":"Missing ","，请同时选择谱面与配套音频":". Select the chart and audio together.","正在读取谱面与音频…":"Reading chart and audio…","未找到可用的 .osu 或 .mc 键盘谱":"No supported .osu or .mc Key chart found","导入失败，仍保留原谱面。":"Import failed. Previous chart retained. ","已生成 ":"Created ","已选 ":"Selected "," 个倍率":" rates","＋ 当前 ":"＋ Current ","保持音高":"Keep pitch","音高随速":"Follow pitch"," · WAV 约 ":" · WAV ~","↓　批量导出 ":"↓ Export ","超过 ZIP 容量，请减少倍率数量":"ZIP size limit reached. Select fewer rates.","请先选择倍率":"Select a rate first","请输入 0.25× 至 3×，也可以填 25% 至 300%。":"Enter 0.25× to 3× or 25% to 300%.","请输入倍率":"Enter a rate","无法识别「":"Unknown rate “","」，请用逗号或空格分隔倍率":"”. Separate rates with spaces or commas.","还有未添加的倍率，请先点击「添加」或清空输入框。":"Add the pending rates or clear the input first.","正在生成 ":"Rendering "," 个难度":" difficulties","导出失败：":"Export failed: ","变速范围":"Apply speed to","整首":"Full song","指定片段":"Selected section","起点":"Start","终点":"End","取当前位置":"Use playhead","▶ 从起点试听":"▶ Play from start","按原曲时间输入分:秒或秒数，也可以拖动滑块。下方倍率和批量导出只作用于选中片段，其他部分保持原速。":"Use original timestamps (m:ss or seconds) or drag the sliders. Speed and batch rates apply only inside the selection. Everything else stays at 1×."}
+const dictionary={"原片段长度":"Source length","仅导出选区":"Export selection only","试听选区":"Play selection","秒数或分:秒":"Seconds or m:ss","单次和批量导出均适用。":"Applies to single and batch exports.","iPad 选不到文件？":"Trouble choosing a file on iPad?","在「文件」中保存原始谱包，再用下面的系统按钮选择。支持多曲 OSZ，无需解压。":"Save the original archive in Files, then use the system picker below. Multi-track OSZ files work without extraction.","选择一个谱包":"Choose a chart archive","导入谱面":"Import chart","导出格式":"Export format","仅谱面 (.osu)":"Chart only (.osu)","配套音频 .wav":"Audio .wav","osu! 批量 (.zip)":"osu! batch (.zip)","＋ 添加片段":"+ Add section","↶ 撤销":"↶ Undo","↷ 重做":"↷ Redo","取消预览":"Discard preview","时间以原曲为准。重叠区域使用最后添加的设置。":"Use original timestamps. The latest edit wins where sections overlap.","↺ 重置当前更改":"↺ Reset changes","malody谱面变速器":"Malody Rate Editor","预览版 0.12":"Preview 0.12","● 仅在本机处理":"● Local only","谱面变速":"Chart speed","导入 osu!mania 或 Malody 谱面，调整速度并导出 MCZ、OSZ 或 OSU。":"Import osu!mania or Malody charts, adjust playback speed and export MCZ, OSZ or OSU.","载入示例":"Load demo","＋ 导入文件":"＋ Import files","谱面配图":"Chart artwork","选择难度":"Difficulty","点按跳转，拖动选择片段":"Tap to seek, drag to select","播放或暂停":"Play or pause","当前 BPM":"Live BPM","调整速度":"Speed","按倍率":"Rate","按目标 BPM":"Target BPM","基准段":"Reference section","速度":"Speed","变速倍率":"Rate","保持音高 ":"Keep pitch ","关闭后音高随速度变化":"Off follows playback speed","BPM 变化":"BPM changes","原时间":"Original","原 BPM":"BPM","新时间":"Adjusted","新 BPM":"New BPM","批量导出":"Batch export","清空选择":"Clear","勾选多个倍率，生成同一首歌下的不同难度。每个难度配独立音轨，共用背景和封面。":"Select rates to create multiple difficulties under one song. Each has its own audio and shares the artwork.","自定义，如 0.87、92.5%、1.03":"Custom rates: 0.87, 92.5%, 1.03","输入多个倍率":"Enter multiple rates","添加":"Add","＋ 当前倍率":"＋ Current rate","文件布局":"Layout","根目录":"Root folder","0/ 子目录":"0/ subfolder","文件格式":"Format","↓　批量导出 ZIP":"↓ Export ZIP","查看难度与音频列表":"Show difficulties and audio files","重新下载刚生成的谱包":"Download again","↓　单速导出 .mcz":"↓ Export .mcz","支持拖入 .osz / .mcz，或同时选择 .osu / .mc 与配套音频。批量导出基于当前选中的原谱难度。Malody 若不识别 ZIP，请改用 .mcz。":"Drop an .osz or .mcz, or select an .osu or .mc with its audio. Batch export uses the selected difficulty. If Malody does not recognize ZIP, choose MCZ.","预览版仅处理 Key 模式。osu!mania 的独立音效、故事板和绿线滚速暂不转换。保持音高采用实验性算法，极端倍率可能有杂音。":"Key mode only. osu!mania hitsounds, storyboards and scroll speed changes are not converted. Pitch preservation is experimental and may introduce artifacts.","超出标准 ZIP 容量，请减少倍率数量":"ZIP size limit reached. Select fewer rates.","无法读取压缩包":"Cannot read archive","不支持此 ZIP 格式":"Unsupported ZIP format","文件过大或压缩方式不支持":"File too large or unsupported compression","文件校验失败":"File verification failed","请选择 osu!mania 键盘谱面":"Select an osu!mania chart","缺少 BPM 或音符":"Missing BPM or notes","存在不支持的物件":"Unsupported hit object","需要带主音轨的 Malody Key 谱面":"A Malody Key chart with a main audio track is required","无效的时间轴":"Invalid timeline","变速后音频过长，请提高倍率或使用较短的音频":"Output too long. Increase the rate or select shorter audio."," 个时间点":" timing points","点击任意一行试听该段。所有 BPM 同乘 ":"Click a row to seek. BPM is multiplied by ","，切换时间、长按时长及音频偏移同步调整。":". Timing, holds and audio offset follow automatically.","倍率范围为 25% 至 300%":"Rate must be between 25% and 300%","将打包当前难度的 .mc 谱面和 WAV 主音轨":"Includes the selected .mc chart and WAV audio","✓ 将保留背景图":"✓ Background included","未找到背景图，请检查原包或同时选择图片":"Background missing. Check the archive or include the image.","谱面未指定背景图":"No background specified","✓ 将保留封面":"✓ Cover included","未找到封面":"Cover missing"," 音符":" notes","基准段 ":"Reference ","Artist:malody谱面变速器 Demo":"Artist:Malody Rate Editor Demo","Creator:malody谱面变速器":"Creator:Malody Rate Editor","示例 · Pulse 4K":"Demo · Pulse 4K","内置示例 · 可直接试听、调速和导出":"Demo ready. Play, adjust and export.","仅支持单主音轨谱面":"Only one main audio track is supported","缺少 ":"Missing ","，请同时选择谱面与配套音频":". Select the chart and audio together.","正在读取谱面与音频…":"Reading chart and audio…","未找到可用的 .osu 或 .mc 键盘谱":"No supported .osu or .mc Key chart found","导入失败，仍保留原谱面。":"Import failed. Previous chart retained. ","已生成 ":"Created ","已选 ":"Selected "," 个倍率":" rates","＋ 当前 ":"＋ Current ","保持音高":"Keep pitch","音高随速":"Follow pitch"," · WAV 约 ":" · WAV ~","↓　批量导出 ":"↓ Export ","超过 ZIP 容量，请减少倍率数量":"ZIP size limit reached. Select fewer rates.","请先选择倍率":"Select a rate first","请输入 0.25× 至 3×，也可以填 25% 至 300%。":"Enter 0.25× to 3× or 25% to 300%.","请输入倍率":"Enter a rate","无法识别「":"Unknown rate “","」，请用逗号或空格分隔倍率":"”. Separate rates with spaces or commas.","还有未添加的倍率，请先点击「添加」或清空输入框。":"Add the pending rates or clear the input first.","正在生成 ":"Rendering "," 个难度":" difficulties","导出失败：":"Export failed: ","变速范围":"Apply speed to","整首":"Full song","指定片段":"Selected section","起点":"Start","终点":"End","取当前位置":"Use playhead","▶ 试听选区":"▶ Play selection","按原曲时间输入分:秒或秒数，也可以拖动滑块。下方倍率和批量导出只作用于选中片段，其他部分保持原速。":"Use original timestamps (m:ss or seconds) or drag the sliders. Speed and batch rates apply only inside the selection. Everything else stays at 1×."}
 const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder(),round=n=>+n.toFixed(4),fmt=s=>{let n=Math.round(Math.abs(s)*1000);return(s<0?'−':'')+String(Math.floor(n/60000)).padStart(2,'0')+':'+(n%60000/1000).toFixed(3).padStart(6,'0')},fail=m=>{throw Error(m)},statusMsg=(s,e=false)=>{$('msg').textContent=s;$('msg').className=e?'err':''}
 const crcTable=Uint32Array.from({length:256},(_,x)=>{for(let i=0;i<8;i++)x=x>>>1^(x&1?0xedb88320:0);return x})
+function lastIndexMatching(arr,fn){for(let i=arr.length-1;i>=0;i--)if(fn(arr[i]))return i;return -1}
+function lastMatching(arr,fn){return arr[lastIndexMatching(arr,fn)]}
 function crc(a){let x=-1;for(let i of a)x=x>>>8^crcTable[(x^i)&255];return ~x>>>0}
 function zipWriter(){
  let data=[],dir=[],pos=0,len=0
@@ -69,6 +74,118 @@ function zipWriter(){
 }
 function zip(files){let w=zipWriter();for(let [n,a] of files)w.add(n,a);return w.finish()}
 const norm=n=>n.replaceAll('\\','/').replace(/^\.\//,'').toLowerCase()
+// ZIP method 8 fallback for browsers without raw DEFLATE streams.
+function inflateZip(src,size){
+ let pos=0,bits=0,avail=0,used=0,out=new Uint8Array(size)
+ function bad(){fail(tr('文件校验失败'))}
+ function read(n){
+  while(avail<n){if(pos>=src.length)bad();bits|=src[pos++]<<avail;avail+=8}
+  let x=bits&((1<<n)-1);bits>>>=n;avail-=n;return x
+ }
+ function tree(lengths){
+  let count=new Uint16Array(16),first=new Uint32Array(16),beg=new Uint16Array(16),symbols=[]
+  for(let n of lengths){if(n>15)bad();if(n)count[n]++}
+  for(let n=1;n<=15;n++){
+   first[n]=(first[n-1]+count[n-1])*2
+   if(first[n]+count[n]>1<<n)bad()
+   beg[n]=symbols.length
+   for(let i=0;i<lengths.length;i++)if(lengths[i]===n)symbols.push(i)
+  }
+  return ()=>{
+   let code=0
+   for(let n=1;n<=15;n++){
+    code=code*2+read(1)
+    let idx=code-first[n]
+    if(idx>=0&&idx<count[n])return symbols[beg[n]+idx]
+   }
+   bad()
+  }
+ }
+ let last
+ do{
+  last=read(1);let type=read(2),literal,distance
+  if(type===3)bad()
+  if(type===0){
+   read(avail%8);let len=read(16)
+   if((len^read(16))!==65535||used+len>size||pos+len>src.length)bad()
+   out.set(src.subarray(pos,pos+len),used);pos+=len;used+=len;continue
+  }
+  if(type===1){
+   literal=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8))
+   distance=tree(Array(32).fill(5))
+  }else{
+   let nl=read(5)+257,nd=read(5)+1,nc=read(4)+4,order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],lens=Array(19).fill(0)
+   for(let i=0;i<nc;i++)lens[order[i]]=read(3)
+   let next=tree(lens),sizes=[]
+   while(sizes.length<nl+nd){
+    let sym=next()
+    if(sym<16){sizes.push(sym);continue}
+    if(sym===16&&!sizes.length)bad()
+    let n=sym===16?3+read(2):sym===17?3+read(3):11+read(7),v=sym===16?sizes[sizes.length-1]:0
+    if(sizes.length+n>nl+nd)bad()
+    while(n--)sizes.push(v)
+   }
+   if(!sizes[256])bad()
+   literal=tree(sizes.slice(0,nl));distance=tree(sizes.slice(nl))
+  }
+  while(true){
+   let k=literal()
+   if(k===256)break
+   if(k<256){if(used>=size)bad();out[used++]=k;continue}
+   if(k>285)bad()
+   let ix=k-257,extra=Math.max(0,(ix>>2)-1)
+   let len=k===285?258:ix<8?3+ix:3+((4+(ix&3))<<extra)+read(extra)
+   let di=distance()
+   if(di>29)bad()
+   extra=Math.max(0,(di>>1)-1)
+   let back=di<4?di+1:1+((2+(di&1))<<extra)+read(extra)
+   if(back>used||used+len>size)bad()
+   while(len--){out[used]=out[used-back];used++}
+  }
+ }while(!last)
+ if(used!==size)bad()
+ return out
+}
+async function extractZip(raw,size){
+ let stream
+ try{stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))}catch{return inflateZip(raw,size)}
+ let reader=stream.getReader(),out=new Uint8Array(size),off=0
+ while(true){
+ let {done,value}=await reader.read()
+ if(done)break
+ if(off+value.length>size){await reader.cancel();fail(tr('文件校验失败'))}
+ out.set(value,off);off+=value.length
+ }
+ if(off!==size)fail(tr('文件校验失败'))
+ return out
+}
+function renderTracks(){
+ let panel=$('trackPanel'),rail=$('trackRail')
+ panel.hidden=maps.length<2;rail.replaceChildren()
+ if(panel.hidden)return
+ let names=maps.map(m=>m.a.note.find(n=>n.type===1&&n.sound).sound.split(/[\\/]/).pop())
+ let diverse=new Set(names.map(norm)).size>1
+ $('trackLabel').textContent=en?'Select a track or difficulty ('+maps.length+')':'选择曲目或难度（'+maps.length+'）'
+ for(let [i,m] of maps.entries()){
+ let btn=document.createElement('button'),title=document.createElement('b'),desc=document.createElement('small')
+ title.textContent=(i+1)+' · '+(diverse?names[i].replace(/\.[^.]*$/,''):m.label)
+ desc.textContent=(diverse?m.label+' · ':'')+m.a.meta.mode_ext.column+'K · '+m.a.note.filter(n=>n.column!=null).length+tr(' 音符')
+ btn.setAttribute('aria-pressed',String(m.a===mc));btn.append(title);btn.append(desc)
+ btn.onclick=()=>switchChart(i);rail.append(btn)
+ }
+}
+async function switchChart(i){
+ let prev=maps.findIndex(m=>m.a===mc)
+ if(i===prev||busy)return
+ let id=++serial;stop();importNotice(tr('正在读取谱面与音频…'))
+ try{await select(maps,i,id)}catch(e){if(id===serial){$('chart').value=prev;statusMsg(e.message,true)}}
+}
+function importNotice(msg,error=false){
+ $('importNotice').textContent=msg
+ $('importNotice').style.color=error?'#ffac98':'var(--green)'
+ statusMsg(msg,error)
+}
+
 function unzip(a,map){
  let v=new DataView(a.buffer,a.byteOffset,a.length),w=p=>v.getUint16(p,true),d=p=>v.getUint32(p,true),i=a.length-22
  while(i>=0&&i>a.length-65558&&d(i)!==0x06054b50)i--
@@ -77,7 +194,7 @@ function unzip(a,map){
  if(d(p)!==0x02014b50)fail(tr('不支持此 ZIP 格式'))
  let k=d(p+42),start=k+30+w(k+26)+w(k+28),m=w(p+10),size=d(p+24),sum=d(p+16),name=norm(dec.decode(a.slice(p+46,p+46+w(p+28)))),raw=a.subarray(start,start+d(p+20))
  map.set(name,async()=>{if(size>160e6||![0,8].includes(m))fail(tr('文件过大或压缩方式不支持'))
- let b=raw;if(m){let reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();b=new Uint8Array(size);let off=0;while(true){let {done,value}=await reader.read();if(done)break;b.set(value,off);off+=value.length}}
+ let b=m?await extractZip(raw,size):raw
  if(crc(b)!==sum||b.length!==size)fail(tr('文件校验失败'));return b})
  p+=46+w(p+28)+w(p+30)+w(p+32)}
 }
@@ -101,7 +218,7 @@ function osu(src){
  red.sort((a,b)=>a.ms-b.ms)
  let origin=Math.min(red[0].ms,+notes[0][2]);if(origin<red[0].ms)red[0].ms=origin
  red.forEach((r,i)=>{let p=red[i-1];r.x=i?p.x+(r.ms-p.ms)*p.bpm/60000:0})
- function at(ms){let r=red.findLast(r=>r.ms<=ms)||red[0];return beat(r.x+(ms-r.ms)*r.bpm/60000)}
+ function at(ms){let r=lastMatching(red,r=>r.ms<=ms)||red[0];return beat(r.x+(ms-r.ms)*r.bpm/60000)}
  let note=notes.map(t=>{let n={beat:at(+t[2]),column:Math.max(0,Math.min(keys-1,Math.floor(t[0]*keys/512)))};if(t[3]&128)n.endbeat=at(+t[5].split(':')[0]);else if(!(t[3]&1))fail(tr('存在不支持的物件'));return n})
  note.push({beat:[0,0,1],type:1,sound:meta.AudioFilename,offset:-origin,vol:100})
  return {meta:{background:meta.bg||"",ver:0,id:0,mode:0,creator:meta.Creator,version:meta.Version,preview:Math.max(0,+meta.PreviewTime||0),song:{title:meta.Title,titleorg:meta.TitleUnicode,artist:meta.Artist,artistorg:meta.ArtistUnicode,id:0},mode_ext:{column:keys}},time:red.map(r=>({beat:beat(r.x),bpm:r.bpm})),effect:[],note}
@@ -109,7 +226,7 @@ function osu(src){
 function timing(mc){
  let sound=mc.note.find(n=>n.type===1&&n.sound);if(!sound||!mc.time.length||mc.meta.mode!==0)fail(tr('需要带主音轨的 Malody Key 谱面'))
  let x=0,sec=0,bpm=mc.time[0].bpm,arr=mc.time.map(t=>{let y=val(t.beat);if(!(t.bpm>0&&isFinite(t.bpm)&&y>=x))fail(tr('无效的时间轴'));sec+=(y-x)*60/bpm;x=y;bpm=+t.bpm;return{x,sec,bpm}})
- let s=val(sound.beat),p=arr.findLast(t=>t.x<=s)||arr[0],zero=p.sec+(s-p.x)*60/p.bpm+(sound.offset||0)/1000
+ let s=val(sound.beat),p=lastMatching(arr,t=>t.x<=s)||arr[0],zero=p.sec+(s-p.x)*60/p.bpm+(sound.offset||0)/1000
  return arr.map(t=>({...t,sec:t.sec-zero}))
 }
 function scaled(mc,r,batch=false){if(partial)return scalePart(mc,batch?r:undefined);let a=structuredClone(mc);a.meta.id=0;a.meta.version=(a.meta.version||'Key')+' ['+round(r*100)+'%]';if(a.meta.preview>0)a.meta.preview=Math.round(a.meta.preview/r)
@@ -151,8 +268,8 @@ function wav(buffer){
 }
 function current(){return source?Math.min(buf.duration,unmap(mapped(offset)+ctx.currentTime-start)):offset}
 function stop(){if(source){offset=current();source.onended=null;source.stop();source=null}$('play').textContent='▶'}
-function play(){try{ctx??=new AudioContext();ctx.resume();let audio=renderAudio();if(offset>=buf.duration-.001)offset=0
- source=ctx.createBufferSource();source.buffer=audio;source.connect(ctx.destination);start=ctx.currentTime;source.start(0,mapped(offset));source.onended=()=>{source=null;offset=0;$('play').textContent='▶';draw()};$('play').textContent='Ⅱ';tick()}catch(e){source=null;statusMsg(e.message,true)}}
+function play(selection=false){try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let audio=renderAudio();if(offset>=buf.duration-.001)offset=0
+ source=ctx.createBufferSource();source.buffer=audio;source.connect(ctx.destination);start=ctx.currentTime;if(selection)source.start(0,mapped(A),mapped(B)-mapped(A));else source.start(0,mapped(offset));source.onended=()=>{source=null;offset=selection?B:0;$('play').textContent='▶';draw()};$('play').textContent='Ⅱ';tick()}catch(e){source=null;statusMsg(e.message,true)}}
 function tick(){draw();if(source)requestAnimationFrame(tick)}
 function seek(sec){let was=source;stop();offset=Math.min(buf.duration,Math.max(0,sec));if(was)play();draw()}
 $('play').onclick=()=>source?stop():play()
@@ -169,7 +286,7 @@ function sectionsOf(seg,duration){
  let visible=starts.filter((p,i)=>!i||round(p.bpm)!==round(starts[i-1].bpm))
  return visible.map(({a,bpm},i)=>({a,bpm,b:visible[i+1]?.a??duration,sec:a}))
 }
-function sectionAt(t){return Math.max(0,sectionList.findLastIndex(p=>p.a<=t))}
+function sectionAt(t){return Math.max(0,lastIndexMatching(sectionList,p=>p.a<=t))}
 function resetEdits(){
  if(busy||!buf)return
  stop();initPlan();drag=null;cache=null;offset=0;rate=1;byBpm=false
@@ -204,7 +321,7 @@ function choose(a,b){
  draw()
 }
 function pickSection(t){
- let q=sectionList.findLast(s=>s.a<=Math.max(0,t))||sectionList[0]
+ let q=lastMatching(sectionList,s=>s.a<=Math.max(0,t))||sectionList[0]
  if(q)choose(q.a,q.b)
 }
 function waveTime(e){
@@ -389,7 +506,7 @@ async function readArt(item){
 function load(a,b,list,index,art={}){
  let seg=timing(a);stop();initPlan();byBpm=false;drag=null;sectionList=sectionsOf(seg,b.duration);$('waveInfo').textContent='';cache=null;segments=seg;mc=a;buf=b;offset=0;maps=list;partial=false;A=0;B=buf.duration;points=segments
  artwork=art;setGallery(art.gallery||[])
- $('chart').replaceChildren(...maps.map((m,i)=>new Option(m.label,i)));$('chart').value=index
+ $('chart').replaceChildren(...maps.map((m,i)=>new Option(m.label,i)));$('chart').value=index;renderTracks();$('importNotice').textContent=''
  $('title').textContent=mc.meta.song.title;$('info').textContent=[mc.meta.song.artist,mc.meta.mode_ext.column+'K',mc.note.filter(n=>n.column!=null).length+tr(' 音符')].join('  ·  ')
  $('anchor').replaceChildren(...sectionList.map((s,i)=>new Option(tr('基准段 ')+(i+1)+'　'+fmt(s.sec)+'　'+round(s.bpm)+' BPM',i)))
  let a0=b.getChannelData(0);peaks=Array.from({length:600},(_,i)=>{let m=0;for(let j=Math.floor(i*b.length/600);j<(i+1)*b.length/600;j+=3)m=Math.max(m,Math.abs(a0[j]));return Math.sqrt(m)})
@@ -414,24 +531,32 @@ async function select(list,i,id){
  if(track.length!==1)fail(tr('仅支持单主音轨谱面'))
  let name=norm(track[0].sound),get=item.map.get(item.path+name)||item.map.get(name)
  if(!get)fail(tr('缺少 ')+name+tr('，请同时选择谱面与配套音频'))
- let bytes=await get();ctx??=new AudioContext()
- let b=await ctx.decodeAudioData(bytes.slice().buffer)
+ let bytes=await get();ctx??=new (window.AudioContext||window.webkitAudioContext)()
+ let b;try{b=await ctx.decodeAudioData(bytes.slice().buffer)}catch{fail((en?'Cannot decode audio: ':'无法解码音频：')+name)}
  let art=await readArt(item);if(serial===id)load(a,b,list,i,art)
 }
-$('chart').onchange=async e=>{let prev=maps.findIndex(m=>m.a===mc);try{await select(maps,+e.target.value,++serial)}catch(e){$('chart').value=prev;statusMsg(e.message,true)}}
+$('chart').onchange=e=>switchChart(+e.target.value)
 async function openFiles(files){if(busy)return;
  if(!files.length)return
- let id=++serial;stop();statusMsg(tr('正在读取谱面与音频…'))
+ let id=++serial;stop();importNotice(tr('正在读取谱面与音频…'))
  try{let map=new Map(),list=[]
- for(let f of files){if(/\.(mcz|osz|zip)$/i.test(f.name))unzip(new Uint8Array(await f.arrayBuffer()),map);else map.set(norm(f.name),async()=>new Uint8Array(await f.arrayBuffer()))}
+ for(let f of files){
+ let header=new Uint8Array(await f.slice(0,4).arrayBuffer())
+ let isZip=header[0]===80&&header[1]===75&&header[2]===3&&header[3]===4
+ if(isZip||/\.(mcz|osz|zip)$/i.test(f.name))unzip(new Uint8Array(await f.arrayBuffer()),map);else map.set(norm(f.name),async()=>new Uint8Array(await f.arrayBuffer()))}
  let error
  for(let [name,get] of map)if(/\.(osu|mc)$/.test(name)){
  try{let s=dec.decode(await get()),a=name.endsWith('.osu')?osu(s):JSON.parse(s);timing(a);list.push({a,map,path:name.slice(0,name.lastIndexOf('/')+1),label:a.meta.version||name})}catch(e){error=e}}
  if(!list.length)fail(error?.message||tr('未找到可用的 .osu 或 .mc 键盘谱'))
- await select(list,0,id)
- }catch(e){if(id===serial)statusMsg(tr('导入失败，仍保留原谱面。')+e.message,true)}
+ let lastError
+ for(let i=0;i<list.length;i++){
+ if(serial!==id)return
+ try{await select(list,i,id);if(serial===id)importNotice((en?'Loaded ':'已读取 ')+list.length+(en?' charts':' 张谱面'));return}catch(e){lastError=e}
+ }
+ throw lastError
+ }catch(e){if(id===serial)importNotice(tr('导入失败，仍保留原谱面。')+e.message,true)}
 }
-$('importer').onclick=()=>$('files').click();$('files').onchange=e=>{openFiles([...e.target.files]);e.target.value=''}
+$('singleImport').onchange=$('files').onchange=e=>{openFiles([...e.target.files]);e.target.value=''}
 window.ondragover=e=>{e.preventDefault();document.body.className='drop'};window.ondragleave=()=>document.body.className='';window.ondrop=e=>{e.preventDefault();if(busy)return;document.body.className='';openFiles([...e.dataTransfer.files])}
 function attachArt(chart,files){
  for(let key of ['background','cover']){
@@ -486,28 +611,99 @@ function formatStatus(){
  if(f==='osu')return en?'Chart only. Save audio.wav in the same folder. For artwork choose OSZ.':'仅导出谱面。请把配套 audio.wav 放在同一文件夹，需要背景图请选择 OSZ。'
  return (en?'Includes ':'包含 ')+(f==='osz'?'.osu':'.mc')+(en?' and WAV audio.':' 谱面和 WAV 音频。')
 }
+let onlyClip=false
+function clipping(){return partial&&onlyClip}
+function outputDuration(r){return clipping()?mapped(B,r)-mapped(A,r):mapped(buf.duration,r)}
+function clipLabel(){return fmt(A)+'–'+fmt(B)}
+function clipTag(){return 'clip_'+Math.round(A*1000)+'_'+Math.round(B*1000)}
+function clipAudio(r,keep){return partAudio(r,keep,A,B)}
+function outputAudio(){return clipping()?clipAudio(undefined,$('pitch').checked):renderAudio()}
+function batchAudio(r,keep){return clipping()?clipAudio(r,keep):renderRate(r,keep,true)}
+function beatAtTime(t){let p=segAt(t);return p.x+(t-p.sec)*p.bpm/60}
+function clipChart(r){
+ let a=structuredClone(mc),lo=beatAtTime(A),hi=beatAtTime(B)
+ let name=clipLabel()+' '+(r==null?(plan().changes.length===1?describe(plan().changes[0]):plan().changes.length?'Mix':'100%'):round(r*100)+'%')
+ a.meta.id=0;a.meta.preview=0;a.meta.version=(a.meta.version||'Key')+' [Clip '+name+']'
+ a.meta.song.id=0
+ for(let key of ['title','titleorg'])if(a.meta.song[key])a.meta.song[key]+=' ['+clipLabel()+']'
+ let notes=[],music=a.note.find(n=>n.type===1&&n.sound)
+ for(let n of a.note){
+ if(n.column==null||n.type===1)continue
+ let x=val(n.beat),tail=n.endbeat?val(n.endbeat):null
+ if(x>=hi-1e-8||(tail===null?x<lo-1e-8:tail<=lo+1e-8))continue
+ n.beat=beat(Math.max(0,x-lo))
+ if(tail!==null){
+  n.endbeat=beat(Math.min(hi,tail)-lo)
+  if(val(n.endbeat)<=val(n.beat))delete n.endbeat
+ }
+ delete n.sound;notes.push(n)
+ }
+ if(!notes.length)fail(en?'No notes in this section. Extend the range or choose a different section.':'这段没有音符，请延长选区或换一段。')
+ music.beat=[0,0,1];music.offset=0;music.sound='audio.wav'
+ a.note=[...notes,music];a.time=[]
+ for(let span of plan(r).spans){
+  if(span.b<=A||span.a>=B)continue
+  let t={beat:beat(Math.max(0,beatAtTime(Math.max(A,span.a))-lo)),bpm:+(span.bpm*span.speed).toFixed(8)}
+  if(a.time.length&&val(a.time.at(-1).beat)===val(t.beat))a.time.pop()
+  if(a.time.at(-1)?.bpm!==t.bpm)a.time.push(t)
+ }
+ let effects=[],initialSpeed
+ for(let e of a.effect||[]){
+  if(!Array.isArray(e.beat))continue
+  let x=val(e.beat)
+  if(x<lo-1e-8){if(e.scroll!=null)initialSpeed=e.scroll;continue}
+  if(x>=hi-1e-8)continue
+  e.beat=beat(Math.max(0,x-lo))
+  if(e.endbeat)e.endbeat=beat(Math.min(hi,val(e.endbeat))-lo)
+  effects.push(e)
+ }
+ if(initialSpeed!=null&&!effects.some(e=>val(e.beat)===0&&e.scroll!=null))effects.unshift({beat:[0,0,1],scroll:initialSpeed})
+ a.effect=effects
+ return a
+}
+function refreshClip(){
+ $('clipLength').value=fmt(B-A)
+ $('onlyClip').checked=clipping()
+ $('clipSummary').textContent=clipping()?(en?'Selection only · ':'仅导出选区 · ')+clipLabel()+' → '+fmt(outputDuration()):(en?'Full song export · Only the selection changes speed.':'当前导出整首，勾选后仅保留选中的音频和谱面。')
+ $('clipSummary').className=clipping()?'mint':'muted'
+}
+$('onlyClip').onchange=()=>{onlyClip=$('onlyClip').checked;refresh();statusMsg(formatStatus())}
+$('clipLength').onchange=()=>{
+ let length=readTime($('clipLength').value)
+ if(!isFinite(length)||length<.05||A+length>buf.duration+.00051){
+ $('rangeError').textContent=(en?'Enter at least 0.05 s. Time available: ':'最短 0.05 秒，从当前起点最多可选 ')+fmt(buf.duration-A)
+ $('clipLength').value=fmt(B-A);return
+ }
+ setRange(true,A,A+length)
+}
+$('clipLength').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
+function moveStart(t){
+ if(Number.isFinite(t)&&t>=0&&t<buf.duration&&t>=B-.05)return setRange(true,t,Math.min(buf.duration,t+B-A))
+ return setRange(true,t,B)
+}
+
 function updateFormat(){
  let f=format()
- $('exporter').textContent=(en?'↓ Export .':'↓ 导出 .')+f
+ $('exporter').textContent=(clipping()?(en?'↓ Export clip .':'↓ 导出片段 .'):(en?'↓ Export .':'↓ 导出 .'))+f
  $('getWav').hidden=f!=='osu'
  $('formatHelp').textContent=f==='osu'?formatStatus():f==='osz'?(en?'osu!mania package with chart, audio and available background.':'osu!mania 谱包，包含谱面、音频和已选背景图。'):(en?'Malody Key package with chart, audio and available artwork.':'Malody Key 谱包，包含谱面、音频和已选配图。')
- $('out').textContent=(f==='mcz'?'Malody Key':'osu!mania')+'  ·  '+editName()+'  ·  '+fmt(mapped(buf.duration)).slice(0,-4)
+ $('out').textContent=(f==='mcz'?'Malody Key':'osu!mania')+'  ·  '+(clipping()?clipLabel():editName())+'  ·  '+fmt(outputDuration())
 }
 function pack(type=format()){
- let chart=scaled(mc,rate)
+ let chart=clipping()?clipChart():scaled(mc,rate)
  if(type==='osu')return new Blob([osuChart(chart,'audio.wav','')],{type:'application/octet-stream'})
- if(type==='osz')return osz(chart,renderAudio())
+ if(type==='osz')return osz(chart,outputAudio())
  let files=new Map();attachArt(chart,files)
- return zip([['chart.mc',enc.encode(JSON.stringify(chart))],['audio.wav',wav(renderAudio())],...files])
+ return zip([['chart.mc',enc.encode(JSON.stringify(chart))],['audio.wav',wav(outputAudio())],...files])
 }
 function downloadFile(blob,name){
  let el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download=name;document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),60000);statusMsg(tr('已生成 ')+name+' · '+(blob.size/1048576).toFixed(2)+' MB')
 }
 $('exporter').onclick=()=>{stop();try{
- let name=(mc.meta.song.title+'-'+editName()).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')
+ let name=(mc.meta.song.title+'-'+(clipping()?clipTag()+'-':'')+editName()).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')
  downloadFile(pack(),name+'.'+format())
 }catch(e){statusMsg(e.message,true)}}
-$('getWav').onclick=()=>{stop();try{downloadFile(new Blob([wav(renderAudio())]),'audio.wav')}catch(e){statusMsg(e.message,true)}}
+$('getWav').onclick=()=>{stop();try{downloadFile(new Blob([wav(outputAudio())]),'audio.wav')}catch(e){statusMsg(e.message,true)}}
 $('singleType').onchange=()=>{updateFormat();statusMsg(formatStatus());$('extension').value=format()==='mcz'?'mcz':'osz';updateBatch()}
 
 const defaults=[.7,.75,.8,.85,.9,.95,.98,1,1.05,1.1,1.2],chosen=new Set([.9,.95,.98]),extra=new Set()
@@ -515,7 +711,7 @@ let busy=false,downloadURL
 const sorted=a=>[...a].sort((a,b)=>a-b),token=r=>r.toFixed(6).replace(/(\.\d\d)0+$/,'$1').replace(/(\.\d\d\d*?[1-9])0+$/,'$1')
 function batchMsg(t,error=false){$('batchMsg').textContent=t;$('batchMsg').className=error?'error':''}
 function labelFor(r){return token(r)+'× '+rangeLabel()+'· '+(mc.meta.version||'Key')}
-function stem(r){return (partial?'part_'+Math.round(A*1000)+'_'+Math.round(B*1000)+'_':'rate_')+token(r).replace('.','_')}
+function stem(r){return (clipping()?clipTag()+'_':partial?'part_'+Math.round(A*1000)+'_'+Math.round(B*1000)+'_':'rate_')+token(r).replace('.','_')}
 function updateBatch(){
  if(!mc||busy)return
  let rates=sorted(chosen),size=0,asOsu=$('extension').value==='osz'
@@ -528,11 +724,11 @@ function updateBatch(){
  $('addCurrent').textContent=tr('＋ 当前 ')+token(+rate.toFixed(6))+'×'
  $('batchTitle').textContent=mc.meta.song.title
  $('manifest').replaceChildren()
- for(let r of rates){size+=44+Math.round(mapped(buf.duration,r)*buf.sampleRate)*2*(r===1?buf.numberOfChannels:Math.min(2,buf.numberOfChannels))
- let el=document.createElement('div');el.textContent=labelFor(r)+'　→　'+stem(r)+(asOsu?'.osz　·　':'.wav　·　')+fmt(mapped(buf.duration,r));$('manifest').append(el)}
+ for(let r of rates){size+=44+Math.round(outputDuration(r)*buf.sampleRate)*2*(r===1?buf.numberOfChannels:Math.min(2,buf.numberOfChannels))
+ let el=document.createElement('div');el.textContent=labelFor(r)+'　→　'+stem(r)+(asOsu?'.osz　·　':'.wav　·　')+fmt(outputDuration(r));$('manifest').append(el)}
  $('batchInfo').textContent=rangeLabel()+( $('pitch').checked?tr('保持音高'):tr('音高随速'))+tr(' · WAV 约 ')+(size/1048576).toFixed(1)+' MB'
  $('makeBatch').disabled=!rates.length||size>=4294967295
- $('makeBatch').textContent=tr('↓　批量导出 ')+($('extension').value==='mcz'?'MCZ':'ZIP')
+ $('makeBatch').textContent=(clipping()?(en?'↓ Export clips ':'↓ 批量导出片段 '):tr('↓　批量导出 '))+($('extension').value==='mcz'?'MCZ':'ZIP')
  $('retry').hidden=true
  batchMsg(size>=4294967295?tr('超过 ZIP 容量，请减少倍率数量'):rates.length?rates.map(r=>token(r)+'×').join('　'):tr('请先选择倍率'),size>=4294967295)
 }
@@ -556,18 +752,18 @@ $('extension').onchange=$('layout').onchange=()=>updateBatch()
 async function makeArchive(rates,prefix,keep,step,asOsu=false){
  let writer=zipWriter(),art=new Map()
  for(let i=0;i<rates.length;i++){
- let r=rates[i],file=stem(r),chart=scaled(mc,r,true)
+ let r=rates[i],file=stem(r),chart=clipping()?clipChart(r):scaled(mc,r,true)
  chart.meta.version=labelFor(r)
  chart.note.find(n=>n.type===1).sound=file+'.wav'
  await step(i,r)
  if(asOsu){
- let blob=osz(chart,renderRate(r,keep,true))
+ let blob=osz(chart,batchAudio(r,keep))
  writer.add(file+'.osz',new Uint8Array(await blob.arrayBuffer()))
  continue
  }
  attachArt(chart,art)
  writer.add(prefix+file+'.mc',enc.encode(JSON.stringify(chart)))
- writer.add(prefix+file+'.wav',wav(renderRate(r,keep,true)))
+ writer.add(prefix+file+'.wav',wav(batchAudio(r,keep)))
  }
  for(let [name,bytes] of art)writer.add(prefix+name,bytes)
  return writer.finish()
@@ -583,7 +779,7 @@ $('makeBatch').onclick=async()=>{
  let blob=await makeArchive(rates,$('layout').value,$('pitch').checked,async(i,r)=>{
  p.value=i;batchMsg(tr('正在生成 ')+(i+1)+' / '+rates.length+'　'+token(r)+'× …');await new Promise(resolve=>setTimeout(resolve,40))},ext==='osz')
  p.value=rates.length;downloadURL=URL.createObjectURL(blob);a.href=downloadURL
- a.download=mc.meta.song.title.replace(/[\\/:*?"<>|]/g,'_')+'-'+rates.length+'rates'+(partial?'_part_'+Math.round(A*1000)+'_'+Math.round(B*1000):'')+'.'+(ext==='osz'?'zip':ext)
+ a.download=mc.meta.song.title.replace(/[\\/:*?"<>|]/g,'_')+'-'+rates.length+'rates'+(clipping()?'_'+clipTag():partial?'_part_'+Math.round(A*1000)+'_'+Math.round(B*1000):'')+'.'+(ext==='osz'?'zip':ext)
  a.hidden=false;main.inert=false;a.click()
  batchMsg(tr('已生成 ')+a.download+' · '+(blob.size/1048576).toFixed(1)+' MB · '+rates.length+tr(' 个难度'))
  }catch(e){batchMsg(tr('导出失败：')+e.message,true)}
@@ -610,7 +806,7 @@ function applyLanguage(){
  document.documentElement.lang=en?'en':'zh-CN'
  for(let f of ui)f()
  if(!mc)return
- let idx=+$('chart').value,ref=$('anchor').value
+ renderTracks();let idx=+$('chart').value,ref=$('anchor').value
  if(!maps[idx].map)$('chart').options[idx].text=tr('示例 · Pulse 4K')
  $('info').textContent=[maps[idx].map?mc.meta.song.artist:tr('malody谱面变速器')+' Demo',mc.meta.mode_ext.column+'K',mc.note.filter(n=>n.column!=null).length+tr(' 音符')].join('  ·  ')
  artLabel()
@@ -622,7 +818,7 @@ function applyLanguage(){
 $('language').onchange=()=>{en=$('language').value==='en';try{localStorage.setItem('malody-lang',en?'en':'zh')}catch{}applyLanguage()}
 let edits=[],redoStack=[],pending=false,targetBpm=120,plans=new Map()
 function clearPlan(){plans.clear();cache=null}
-function initPlan(){edits=[];redoStack=[];pending=false;targetBpm=120;clearPlan()}
+function initPlan(){onlyClip=false;edits=[];redoStack=[];pending=false;targetBpm=120;clearPlan()}
 function candidate(){
  return {a:A,b:B,mode:byBpm?'bpm':'rate',value:byBpm?targetBpm:rate}
 }
@@ -642,7 +838,7 @@ function plan(batchRate){
  for(let i=0;i<boundaries.length-1;i++){
  let a=boundaries[i],b=boundaries[i+1]
  while(k+1<segments.length&&segments[k+1].sec<=a)k++
- let bpm=segments[k].bpm,edit=changes.findLast(e=>a>=e.a&&a<e.b)
+ let bpm=segments[k].bpm,edit=lastMatching(changes,e=>a>=e.a&&a<e.b)
  let speed=!partial?(batchRate??rate):!edit?1:edit.mode==='bpm'?edit.value/bpm:edit.value
  let end=time+(b-a)/speed
  spans.push({a,b,speed,time,end,bpm,edit})
@@ -677,10 +873,11 @@ function factor(t,r){
  return spanAt(t,plan(r)).speed
 }
 function rangeLabel(){
+ if(clipping())return (en?'Clip ':'片段 ')+clipLabel()+' '
  if(!partial)return ''
  return edits.length?(en?'Custom · ':'分段 · '):fmt(A)+'–'+fmt(B)+' '
 }
-function segAt(sec){return segments.findLast(t=>t.sec<=sec)||segments[0]}
+function segAt(sec){return lastMatching(segments,t=>t.sec<=sec)||segments[0]}
 function withEdges(r){
  let pts=segments.map((t,i)=>({...t,i})),edges=new Set()
  for(let e of plan(r).changes){edges.add(e.a);edges.add(e.b)}
@@ -713,11 +910,14 @@ function scalePart(chart,r){
  for(let n of a.note)if(n.type===1){n.sound='audio.wav';n.offset=Math.round(-1000*mapped(-(n.offset||0)/1000,r))}else delete n.sound
  return a
 }
-function partAudio(r,keep){
- let p=plan(r),sr=buf.sampleRate,ch=Math.min(2,buf.numberOfChannels),len=Math.round(p.duration*sr)
+function partAudio(r,keep,from=0,to=buf.duration){
+ let p=plan(r),sr=buf.sampleRate,ch=Math.min(2,buf.numberOfChannels),len=Math.round((mapped(to,r)-mapped(from,r))*sr)
  if(len*ch>65e6)fail(en?'Output too long. Reduce the selection.':'输出音频过长，请缩短选区。')
  let runs=[]
- for(let s of p.spans){
+ for(let segment of p.spans){
+ if(segment.b<=from||segment.a>=to)continue
+ let s={...segment,a:Math.max(from,segment.a),b:Math.min(to,segment.b)}
+ s.end=mapped(s.b,r)-mapped(from,r)
  let prev=runs.at(-1)
  if(prev&&Math.abs(prev.speed-s.speed)<1e-10){prev.b=s.b;prev.end=s.end}
  else runs.push({...s})
@@ -818,6 +1018,7 @@ function renderRows(){
 let visibleRows=[]
 
 function updateRange(){
+ refreshClip()
  $('interval').hidden=!partial;$('whole').className=partial?'':'on';$('part').className=partial?'on':''
  $('whole').setAttribute('aria-pressed',String(!partial));$('part').setAttribute('aria-pressed',String(partial))
  $('from').value=fmt(A);$('to').value=fmt(B)
@@ -840,20 +1041,20 @@ function setRange(use,a=A,b=B){
  if(!isFinite(a+b)||a<0||b>buf.duration||b-a<Math.min(.05,buf.duration)){
  updateRange();$('rangeError').textContent=en?'Use original times in order, at least 0.05 s apart.':'请输入原曲范围内的起止时间，终点至少比起点晚 0.05 秒。';return false
  }
- stop();clearPlan();A=a;B=b;let entering=use&&!partial;partial=use;pending=use
+ stop();clearPlan();A=a;B=b;let entering=use&&!partial;partial=use;pending=use;if(!use)onlyClip=false
  if(entering&&byBpm)targetBpm=round(segAt(A).bpm*rate)
  points=segments
  $('rangeError').textContent='';statusMsg(formatStatus());refresh();return true
 }
 $('whole').onclick=()=>{if(partial){byBpm=false;rate=1;setRange(false)}}
 $('part').onclick=()=>{if(partial)return;if(edits.length){setRange(true);finishEdit();return}if(A===0&&B===buf.duration)setRange(true,Math.floor(B*250)/1000,Math.ceil(B*750)/1000);else setRange(true)}
-$('from').onchange=$('to').onchange=()=>setRange(true,readTime($('from').value),readTime($('to').value))
+$('from').onchange=()=>moveStart(readTime($('from').value));$('to').onchange=()=>setRange(true,A,readTime($('to').value))
 for(let el of [$('from'),$('to')])el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
 $('left').oninput=e=>setRange(true,Math.min(B-.05,+e.target.value),B)
 $('right').oninput=e=>setRange(true,A,Math.max(A+.05,+e.target.value))
-$('markA').onclick=()=>setRange(true,current(),B)
+$('markA').onclick=()=>moveStart(current())
 $('markB').onclick=()=>setRange(true,A,current())
-$('listen').onclick=()=>{stop();offset=A;play()}
+$('listen').onclick=()=>{stop();offset=A;play(true)}
 languageInit()
 
 demo()
